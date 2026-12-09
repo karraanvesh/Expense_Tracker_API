@@ -22,9 +22,9 @@
 //   }
 // }
 
-import { dbConfig } from "./server.config.js";
+const { dbConfig } = require("./server.config.js"); 
 
-export const dbConfigDetails = {
+const dbConfigDetails = {
   development : {
     username : dbConfig.DB_USER,
     password : dbConfig.DB_PASSWORD,
@@ -33,3 +33,5 @@ export const dbConfigDetails = {
     dialect  : "mysql"
   }
 };
+
+module.exports = dbConfigDetails;
