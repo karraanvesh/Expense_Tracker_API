@@ -13,4 +13,11 @@ const serverConfig = {
     PORT : Number(process.env.PORT) || 8080
 };
 
+export const dbConfig = {
+    DB_USER     : process.env.DB_USER     || "root",
+    DB_PASSWORD : process.env.DB_PASSWORD || "undefined",
+    DB_HOST     : process.env.DB_HOST     || "localhost",
+    DB_NAME     : process.env.DB_NAME     || "undefined"
+};
+
 export default serverConfig;
