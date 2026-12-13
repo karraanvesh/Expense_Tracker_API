@@ -1,8 +1,11 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "./sequelize.js";
 
-export default class Category extends Model{
+export class Category extends Model{
 
+    static associate(models) {
+        this.hasMany(models.Expense);
+    }
 }
 
 Category.init({
