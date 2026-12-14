@@ -1,4 +1,4 @@
-import { singupService } from "../services/user.service.js";
+import { signinService, singupService } from "../services/user.service.js";
 
 export async function signupHandler(req , res) {
 
@@ -17,4 +17,25 @@ export async function signupHandler(req , res) {
             success : false
         })
     } 
+}
+
+export async function signinHandler(req , res) {
+    const email = req.body.email;
+    const password = req.body.password;
+
+    const token = await signinService(email , password);
+
+    if(token) {
+        res.status(201).json({
+            message : "Successfully signed in , JWT Token created",
+            data    : token,
+            success : true
+        })
+    } else {
+        res.status(400).json({
+            message : "Authentication error , Invalid email or passsword",
+            data : null,
+            success : false
+        });
+    }
 }

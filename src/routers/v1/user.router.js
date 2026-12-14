@@ -1,8 +1,10 @@
 import express from "express";
-import { signupHandler } from "../../controllers/user.controller.js";
+import { signinHandler, signupHandler } from "../../controllers/user.controller.js";
 
 const userRouter = express.Router();
 
 userRouter.post('/signup' , signupHandler);
+
+userRouter.post('/signin' , signinHandler);
 
 export default userRouter;

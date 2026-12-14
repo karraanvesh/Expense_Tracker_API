@@ -20,4 +20,9 @@ export const dbConfig = {
     DB_NAME     : process.env.DB_NAME     || "undefined"
 };
 
+export const authConfig = {
+    SALT_ROUNDS : Number(process.env.SALT_ROUNDS) || 11,
+    SECRET_KEY  : process.env.SECRET_KEY || "undefined"
+};
+
 export default serverConfig;

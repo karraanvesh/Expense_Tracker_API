@@ -21,3 +21,25 @@ export async function signup(userCredentials) {
         throw new Error(`${error.errors[0].message}`);
     }
 }
+
+export async function getUserByEmail(email) {
+    try {
+
+        console.log(email);
+
+        const user = await User.findOne({
+            where: {
+                email : email
+            }
+        });
+
+        if(!user) {
+            throw new Error("Not Found Error");
+        }
+
+        return user;
+
+    } catch (error) {
+        console.log(error);
+    }
+}
