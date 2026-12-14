@@ -8,14 +8,14 @@ export class Expense extends Model {
 
         this.belongsTo(models.User , {
             foreignKey : 'userId',
-            onDelete : 'CASCADE',
-            onUpdate : 'CASCADE'
+            onDelete   : 'CASCADE',
+            onUpdate   : 'CASCADE'
         });
 
         this.belongsTo(models.Category , {
             foreignKey : 'categoryId',
-            onDelete : 'CASCADE',
-            onUpdate : 'CASCADE'
+            onDelete   : 'SET NULL',
+            onUpdate   : 'CASCADE'
         });
     }
 };

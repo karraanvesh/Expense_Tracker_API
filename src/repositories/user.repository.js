@@ -1,0 +1,23 @@
+import { User } from "../db/models/user.js";
+
+export async function signup(userCredentials) {
+    try {
+
+        const user = await User.create({
+            name     : userCredentials.name,
+            email    : userCredentials.email,
+            password : userCredentials.password 
+        });
+
+        if(!user) {
+            throw new Error("Bad Request");
+        }
+
+        console.log("User created succesfully");
+
+        return user;
+
+    } catch (error) {
+        throw new Error(`${error.errors[0].message}`);
+    }
+}

@@ -1,28 +1,20 @@
 import express from 'express';
 import serverConfig from './config/server.config.js';
 import sequelize from './db/models/sequelize.js';
-import { User } from './db/models/user.js';
-
+import v1Router from './routers/v1/index.js';
 
 const app = express();
 const PORT = serverConfig.PORT;
 
-app.get('/expense' , (req , res) => {
-    res.send(`Welcome to Expense tracket API Project`);
-});
+app.use(express.json());
+
+app.use('/api/v1' , v1Router);
 
 app.listen(PORT , async () => {
-    console.log(`Server started at PORT : ${serverConfig.PORT}`);
+    console.log(`Server started at PORT : ${PORT}`);
 
     try {
         await sequelize.authenticate();
-
-        const user = await User.findByPk(2);
-
-        await user.destroy();
-
-        console.log(`User deleted successfully , `);
-
 
         console.log(`Successfully connected to the database`);
     } catch (error) {
