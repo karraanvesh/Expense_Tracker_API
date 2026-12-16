@@ -68,3 +68,21 @@ export async function deleteCategory(id) {
         console.log(error);
     }
 }
+
+export async function getCategoryByName(name) {
+    try {
+        const category = await Category.findOne({
+            where : {
+                name : name
+            }
+        });
+
+        if(!category) {
+            throw new Error("Not Found Error");
+        }
+
+        return category;
+    } catch (error) {
+        console.log(error);
+    }
+}
