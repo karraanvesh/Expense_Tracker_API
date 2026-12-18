@@ -1,4 +1,5 @@
 import { Expense } from "../db/models/expense.js";
+import { Op } from "sequelize";
 
 export async function createExpense(expenseDetails) {
     try {
@@ -40,6 +41,24 @@ export async function getExpenses() {
         if(!expenses) {
             throw new Error("Internal Server Error");
         }
+
+        return expenses;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+export async function getExpensesByFilter(startDate , endDate) {
+    try {
+
+        const expenses = await Expense.findAll({
+            where : {
+                createdAt : {
+                    [Op.gte] : startDate,
+                    [Op.lte] : endDate
+                }
+            }
+        });
 
         return expenses;
     } catch (error) {

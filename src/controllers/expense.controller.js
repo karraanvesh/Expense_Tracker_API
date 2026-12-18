@@ -1,4 +1,5 @@
-import { createExpenseService, deleteExpenseService, getExpensesService, updateExpenseService } from "../services/expense.service.js";
+import { createExpenseService, deleteExpenseService, getExpensesByFilterService, getExpensesService, updateExpenseService } from "../services/expense.service.js";
+import { getCustomDates } from "../utils/helpers/customDates.js";
 
 export async function createExpenseHandler(req , res) {
 
@@ -37,6 +38,25 @@ export async function getExpensesHandler(req , res) {
             success : false
         });
     }
+}
+
+export async function getExpensesByFilterHandler(req , res) {
+
+    const customDates = getCustomDates(req.query);
+
+    const startDate = customDates.startDate;
+    const endDate = customDates.endDate;
+
+    console.log(startDate , endDate);
+    console.log(typeof startDate , typeof endDate);
+
+    const expenses = await getExpensesByFilterService(startDate , endDate);
+
+    res.status(200).json({
+        message : "Expenses fecthed successfully",
+        data : expenses,
+        success : true
+    });
 }
 
 export async function updateExpenseHandler(req , res) {

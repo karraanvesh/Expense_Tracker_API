@@ -1,5 +1,5 @@
 import { authConfig } from "../config/server.config.js";
-import { createExpense, deleteExpense, getExpenseById, getExpenses, updateExpense } from "../repositories/expense.repository.js";
+import { createExpense, deleteExpense, getExpenseById, getExpenses, getExpensesByFilter, updateExpense } from "../repositories/expense.repository.js";
 import jwt from "jsonwebtoken";
 import { getUserByEmail } from "../repositories/user.repository.js";
 import { getCategoryByName } from "../repositories/category.repository.js";
@@ -73,6 +73,16 @@ export async function getExpensesService(token) {
         const user = await isAuthenticated(token);
 
         const expenses = await getExpenses();
+
+        return expenses;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+export async function getExpensesByFilterService(startDate , endDate) {
+    try {
+        const expenses = await getExpensesByFilter(startDate , endDate);
 
         return expenses;
     } catch (error) {

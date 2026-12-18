@@ -1,11 +1,11 @@
 import express from 'express';
-import { createExpenseHandler, deleteExpenseHandler, getExpensesHandler, updateExpenseHandler } from '../../controllers/expense.controller.js';
+import { createExpenseHandler, deleteExpenseHandler, getExpensesByFilterHandler, getExpensesHandler, updateExpenseHandler } from '../../controllers/expense.controller.js';
 
 const expenseRouter = express.Router();
 
 expenseRouter.post('/' , createExpenseHandler);
 
-expenseRouter.get('/' , getExpensesHandler);
+expenseRouter.get('' , getExpensesByFilterHandler);
 
 expenseRouter.patch('/:id' , updateExpenseHandler);
 
