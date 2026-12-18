@@ -1,0 +1,22 @@
+
+module.exports = {
+  async up (queryInterface) {
+    await queryInterface.sequelize.query(`
+      CREATE TABLE IF NOT EXISTS USER_ROLES (
+      USER_ID INT NOT NULL,
+      ROLE_ID INT NOT NULL,
+      PRIMARY KEY (USER_ID , ROLE_ID),
+      CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      UPDATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      FOREIGN KEY (USER_ID) REFERENCES USERS(ID) ON UPDATE CASCADE ON DELETE CASCADE,
+      FOREIGN KEY (ROLE_ID) REFERENCES ROLES(ID) ON UPDATE CASCADE ON DELETE CASCADE
+    );
+    `);
+  },
+
+  async down (queryInterface) {
+    await queryInterface.sequelize.query(`
+      DROP TABLE IF EXISTS USER_ROLES;
+      `);
+  }
+};
