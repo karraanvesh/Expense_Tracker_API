@@ -3,8 +3,9 @@ import sequelize from "./sequelize.js";
 
 export class User extends Model {
     static associate(models) {
-
+        
         this.hasMany(models.Expense);
+
     }
 }
 
