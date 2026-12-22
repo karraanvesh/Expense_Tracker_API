@@ -1,6 +1,6 @@
-import { createCategory, deleteCategory, getCategories, updateCategory } from "../repositories/category.repository.js";
+import { createCategory, deleteCategory, getCategories, hasRole, updateCategory } from "../repositories/category.repository.js";
 
-export async function createCategoryService(categoryDetails) {
+export async function createCategoryService(categoryDetails , userId) {
     try {
         // User must be authenticated and has Admin role
         const category = await createCategory(categoryDetails);
@@ -11,9 +11,15 @@ export async function createCategoryService(categoryDetails) {
     }
 }
 
-export async function getCategoriesService() {
+export async function getCategoriesService(userId) {
     try {
         // User must be authenticated and has either user or Admin role
+        const hasAnyRole = await hasRole(userId);
+
+        if(!hasAnyRole) {
+            throw new Error("Unauthorized error");
+        }
+
         const categories = await getCategories();
 
         return categories;
@@ -22,7 +28,7 @@ export async function getCategoriesService() {
     }
 }
 
-export async function updateCategoryService(id , categoryDetails) {
+export async function updateCategoryService(id , categoryDetails , userId) {
     try {
         // User must be authenticated and has Admin role
         const category = await updateCategory(id , categoryDetails);
@@ -33,7 +39,7 @@ export async function updateCategoryService(id , categoryDetails) {
     }
 }
 
-export async function deleteCategoryService(id) {
+export async function deleteCategoryService(id , userId) {
     try {
         // User must be authenticated and has Admin role
         const result = await deleteCategory(id);

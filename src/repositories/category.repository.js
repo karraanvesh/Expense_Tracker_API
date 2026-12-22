@@ -1,4 +1,6 @@
 import { Category } from "../db/models/category.js";
+import { QueryTypes } from "sequelize";
+import sequelize from "../db/models/sequelize.js";
 
 export async function createCategory(categoryDetails) {
     try {
@@ -82,6 +84,30 @@ export async function getCategoryByName(name) {
         }
 
         return category;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+export async function hasRole(userId) {
+    try {
+
+        const sql = `SELECT USERS.ID FROM USERS INNER JOIN USER_ROLES ON USERS.ID = USER_ROLES.USER_ID 
+INNER JOIN ROLES ON USER_ROLES.ROLE_ID = ROLES.ID WHERE USERS.ID = :userId ;`;
+        
+        const userIdWithRoles = await sequelize.query(sql , {
+            replacements: { userId },
+            type: QueryTypes.SELECT
+        });
+
+        console.log(userIdWithRoles , "length : " , userIdWithRoles.length);
+
+        if(userIdWithRoles.length == 0) {
+            throw new Error("Unauthorized error");
+        }
+
+        return true;
+        
     } catch (error) {
         console.log(error);
     }

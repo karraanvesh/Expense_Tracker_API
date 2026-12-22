@@ -1,7 +1,7 @@
 import { createCategoryService, deleteCategoryService, getCategoriesService, updateCategoryService } from "../services/category.service.js";
 
 export async function createCategoryHandler(req , res) {
-    const category = await createCategoryService(req.body);
+    const category = await createCategoryService(req.body , req.userId);
 
     if(category) {
         res.status(201).json({
@@ -19,7 +19,7 @@ export async function createCategoryHandler(req , res) {
 }
 
 export async function getCategoriesHandler(req , res) {
-    const categories = await getCategoriesService();
+    const categories = await getCategoriesService(req.userId);
 
     const noOfCategories = categories.length;
 
@@ -47,7 +47,7 @@ export async function getCategoriesHandler(req , res) {
 export async function updateCategoryHandler(req , res) {
     const categoryId = Number(req.params.id);
 
-    const category = await updateCategoryService(categoryId , req.body);
+    const category = await updateCategoryService(categoryId , req.body , req.userId);
 
     if(category) {
         res.status(201).json({
@@ -67,7 +67,7 @@ export async function updateCategoryHandler(req , res) {
 export async function deleteCategoryHandler(req , res) {
     const categoryId = Number(req.params.id);
 
-    const result = await deleteCategoryService(categoryId);
+    const result = await deleteCategoryService(categoryId , req.userId);
 
     if(result) {
         res.status(204).json({

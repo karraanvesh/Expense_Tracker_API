@@ -1,14 +1,15 @@
 import express from 'express';
 import { createCategoryHandler, deleteCategoryHandler, getCategoriesHandler, updateCategoryHandler } from '../../controllers/category.controller.js';
+import { isAuthenticated } from '../../middlewares/authMiddleware.js';
 
 const categoryRouter = express.Router();
 
-categoryRouter.post('/' , createCategoryHandler);
+categoryRouter.post('/' , isAuthenticated , createCategoryHandler);
 
-categoryRouter.get('/' , getCategoriesHandler);
+categoryRouter.get('/' , isAuthenticated , getCategoriesHandler);
 
-categoryRouter.patch('/:id' , updateCategoryHandler);
+categoryRouter.patch('/:id' , isAuthenticated , updateCategoryHandler);
 
-categoryRouter.delete('/:id' , deleteCategoryHandler);
+categoryRouter.delete('/:id' , isAuthenticated , deleteCategoryHandler);
 
 export default categoryRouter;
