@@ -1,57 +1,16 @@
-import { authConfig } from "../config/server.config.js";
 import { createExpense, deleteExpense, getExpenseById, getExpenses, getExpensesByFilter, updateExpense } from "../repositories/expense.repository.js";
-import jwt from "jsonwebtoken";
-import { getUserByEmail } from "../repositories/user.repository.js";
 import { getCategoryByName } from "../repositories/category.repository.js";
-
-async function isAuthenticated(token) {
-    try {
-
-        /**
-         * 1. We need to validate , whether the JWT Token passed to this function is a valid token or not.
-         * 2. We can use jwt.verify(token , secretKey) which will give back the details of the payload ( using which we have 
-         * created the token )
-         * 3. Now , we have payload details ( email , id) .
-         * 4. Check whether there exists any user in users table with the above email.
-         * 5. If yes , than the user is a valid user of the website and JWT is not tampered or malformed.
-         * 6. Or else , if the user does not exists , then the JWT Token is tampered or malformed.
-         */
-
-        const secretKey = authConfig.SECRET_KEY;
-
-        const payloadDetails = jwt.verify(token , secretKey);
-
-        if(!payloadDetails) {
-            throw new Error("JWT Malformed or invalid token");
-        }
-
-        const email = payloadDetails.email;
-
-        const user = await getUserByEmail(email);
-
-        if(!user) {
-            throw new Error("Unauthorized error");
-        }
-
-        return user;
-
-    } catch (error) {
-        console.log(error);
-    }
-}
 
 function isAuthorized(userId , expenseUserId) {
     return (userId == expenseUserId);
 }
 
-export async function createExpenseService(token , expenseDetails) {
+export async function createExpenseService(expenseDetails , userId) {
     try {
 
         // User must be authenticated 
 
-        const user = await isAuthenticated(token);
-
-        expenseDetails.userId = user.id;
+        expenseDetails.userId = userId;
 
         const category = await getCategoryByName(expenseDetails.categoryName);
 
@@ -65,12 +24,10 @@ export async function createExpenseService(token , expenseDetails) {
     }
 }
 
-export async function getExpensesService(token) {
+export async function getExpensesService() {
     try {
 
         // User must be authenticated 
-
-        const user = await isAuthenticated(token);
 
         const expenses = await getExpenses();
 
@@ -90,21 +47,20 @@ export async function getExpensesByFilterService(startDate , endDate) {
     }
 }
 
-export async function updateExpenseService(token , id , expenseFields) {
+export async function updateExpenseService(expenseId , userId , expenseFields) {
     try {
 
         // User must be authenticated & authorized ( user must be the creater of the expense )
-        const user = await isAuthenticated(token);
 
-        const expense = await getExpenseById(id);
+        const expense = await getExpenseById(expenseId);
 
-        const result = isAuthorized(user.id , expense.userId);
+        const result = isAuthorized(userId , expense.userId);
 
         if(!result) {
             throw new Error("Forbidden Error");
         }
 
-        const updatedExpense = await updateExpense(id , expenseFields);
+        const updatedExpense = await updateExpense(expenseId , expenseFields);
 
         return updatedExpense;
     } catch (error) {
@@ -112,22 +68,20 @@ export async function updateExpenseService(token , id , expenseFields) {
     }
 }
 
-export async function deleteExpenseService(token , id) {
+export async function deleteExpenseService(userId , expenseId) {
     try {
 
         // User must be authenticated & authorized ( user must be the creater of the expense )
 
-         const user = await isAuthenticated(token);
+        const expense = await getExpenseById(expenseId);
 
-        const expense = await getExpenseById(id);
-
-        const result = isAuthorized(user.id , expense.userId);
+        const result = isAuthorized(userId , expense.userId);
 
         if(!result) {
             throw new Error("Forbidden Error");
         }
 
-        const isDeleted = await deleteExpense(id);
+        const isDeleted = await deleteExpense(expenseId);
 
         return isDeleted;
     } catch (error) {

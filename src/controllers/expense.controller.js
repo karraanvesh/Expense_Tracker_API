@@ -5,7 +5,9 @@ export async function createExpenseHandler(req , res) {
 
     req.body.amount = Number(req.body.amount);
 
-    const expense = await createExpenseService(req.headers.token , req.body);
+    console.log("user id : " , req.userId);
+
+    const expense = await createExpenseService(req.body , req.userId);
 
     if(expense) {
         res.status(201).json({
@@ -23,7 +25,9 @@ export async function createExpenseHandler(req , res) {
 }
 
 export async function getExpensesHandler(req , res) {
-    const expenses = await getExpensesService(req.headers.token);
+    const expenses = await getExpensesService();
+
+    console.log("user id : " , req.userId);
 
     if(expenses) {
         res.status(200).json({
@@ -44,6 +48,8 @@ export async function getExpensesByFilterHandler(req , res) {
 
     const customDates = getCustomDates(req.query);
 
+    console.log("user id : " , req.userId);
+
     const startDate = customDates.startDate;
     const endDate = customDates.endDate;
 
@@ -61,7 +67,11 @@ export async function getExpensesByFilterHandler(req , res) {
 
 export async function updateExpenseHandler(req , res) {
     const expenseId = req.params.id;
-    const expense = await updateExpenseService(req.headers.token , expenseId , req.body);
+    const userId = req.userId;
+
+    console.log("user id : " , req.userId);
+
+    const expense = await updateExpenseService(expenseId , userId , req.body);
 
     if(expense) {
         res.status(201).json({
@@ -80,8 +90,11 @@ export async function updateExpenseHandler(req , res) {
 
 export async function deleteExpenseHandler(req , res) {
     const expenseId = req.params.id;
+    const userId = req.userId;
 
-    const expense = await deleteExpenseService(req.headers.token , expenseId);
+    console.log("user id : " , req.userId);
+
+    const expense = await deleteExpenseService(userId , expenseId);
 
     if(expense) {
         res.status(204).json({

@@ -2,6 +2,7 @@ import { createCategory, deleteCategory, getCategories, updateCategory } from ".
 
 export async function createCategoryService(categoryDetails) {
     try {
+        // User must be authenticated and has Admin role
         const category = await createCategory(categoryDetails);
 
         return category;
@@ -12,6 +13,7 @@ export async function createCategoryService(categoryDetails) {
 
 export async function getCategoriesService() {
     try {
+        // User must be authenticated and has either user or Admin role
         const categories = await getCategories();
 
         return categories;
@@ -22,6 +24,7 @@ export async function getCategoriesService() {
 
 export async function updateCategoryService(id , categoryDetails) {
     try {
+        // User must be authenticated and has Admin role
         const category = await updateCategory(id , categoryDetails);
 
         return category;
@@ -32,6 +35,7 @@ export async function updateCategoryService(id , categoryDetails) {
 
 export async function deleteCategoryService(id) {
     try {
+        // User must be authenticated and has Admin role
         const result = await deleteCategory(id);
 
         return result;
