@@ -89,21 +89,33 @@ export async function getCategoryByName(name) {
     }
 }
 
-export async function hasRole(userId) {
+export async function hasRole(userId , isAdmin) {
     try {
 
-        const sql = `SELECT USERS.ID FROM USERS INNER JOIN USER_ROLES ON USERS.ID = USER_ROLES.USER_ID 
+        const sql = `SELECT ROLES.NAME FROM USERS INNER JOIN USER_ROLES ON USERS.ID = USER_ROLES.USER_ID 
 INNER JOIN ROLES ON USER_ROLES.ROLE_ID = ROLES.ID WHERE USERS.ID = :userId ;`;
         
-        const userIdWithRoles = await sequelize.query(sql , {
+        const roles = await sequelize.query(sql , {
             replacements: { userId },
             type: QueryTypes.SELECT
         });
 
-        console.log(userIdWithRoles , "length : " , userIdWithRoles.length);
+        console.log(roles , "length : " , roles.length);
 
-        if(userIdWithRoles.length == 0) {
+        if(roles.length == 0) {
             throw new Error("Unauthorized error");
+        }
+
+        if(isAdmin) {
+            const adminRole = "ADMIN";
+
+            const role = roles[0].NAME;
+
+            console.log(role , adminRole);
+
+            if(role == adminRole) return true;
+
+            return false;
         }
 
         return true;

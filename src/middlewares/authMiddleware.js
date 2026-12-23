@@ -14,43 +14,50 @@ export async function isAuthenticated(req , res , next) {
      * 6. Or else , if the user does not exists , then the JWT Token is tampered or malformed.
      */
 
-    const token = req.headers.token;
+    try {
 
-    if(!token) {
-        res.status(400).json({
-            message : "Token is required",
-            data : null,
-            success : false
-        });
-    }
+        const token = req.headers.token;
 
-    const secretKey = authConfig.SECRET_KEY;
+        if(!token) {
+            res.status(400).json({
+                message : "Token is required",
+                data : null,
+                success : false
+            });
+        }
 
-    const payloadDetails = jwt.verify(token , secretKey);
+        const secretKey = authConfig.SECRET_KEY;
 
-    if(!payloadDetails) {
-        res.status(403).json({
-            message : "JWT Malformed",
-            data : null,
-            success : false
-        });
-    }
+        const payloadDetails = jwt.verify(token , secretKey);
 
-    console.log(payloadDetails);
+        if(!payloadDetails) {
+            throw new Error("JWT Malformed");
+        }
 
-    const email = payloadDetails.email;
+        console.log(payloadDetails);
 
-    const user = await getUserByEmail(email);
+        const email = payloadDetails.email;
 
-    if(!user) {
+        const user = await getUserByEmail(email);
+
+        console.log(user);
+
+        if(!user) {
+            throw new Error("Authentication error");
+        } else {
+            req.userId = user.id;
+        }
+
+        next();
+        
+    } catch (error) {
+
         res.status(401).json({
-            message : "User is  Unauthenticated",
+            message : error.name,
             data : null,
             success : false
         });
     }
 
-    req.userId = user.id;
-
-    next();
+    
 }
