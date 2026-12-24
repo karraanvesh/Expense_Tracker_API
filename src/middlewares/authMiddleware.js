@@ -1,6 +1,7 @@
 import { authConfig } from "../config/server.config.js";
 import jwt from "jsonwebtoken";
 import { getUserByEmail } from "../repositories/user.repository.js";
+import { hasRole } from "../repositories/category.repository.js";
 
 export async function isAuthenticated(req , res , next) {
 
@@ -43,7 +44,7 @@ export async function isAuthenticated(req , res , next) {
         console.log(user);
 
         if(!user) {
-            throw new Error("Authentication error");
+            throw new Error("Unautheticated error");
         } else {
             req.userId = user.id;
         }
@@ -60,4 +61,40 @@ export async function isAuthenticated(req , res , next) {
     }
 
     
+}
+
+export async function hasAnyRole(req , res , next) {
+    try {
+        const role = await hasRole(req.userId);
+
+        if(role) {
+            next();
+        } else {
+            throw Error("Forbidden error");
+        }
+    } catch (error) {
+        res.status(403).json({
+            message : "Forbidden error , user should have ADMIN role",
+            data : null,
+            success : false
+        })
+    }
+}
+
+export async function hasAdminRole(req , res , next) {
+    try {
+        const adminRole = await hasRole(req.userId , true);
+
+        if(adminRole) {
+            next();
+        } else {
+            throw Error("Forbidden error");
+        }
+    } catch (error) {
+        res.status(403).json({
+            message : "Forbidden error , user should have ADMIN role",
+            data : null,
+            success : false
+        })
+    }
 }
