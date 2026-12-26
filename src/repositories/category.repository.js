@@ -10,7 +10,7 @@ export async function createCategory(categoryDetails) {
         });
 
         if(!category) {
-            throw new Error("Bad Request");
+            throw new Error("Something went wrong");
         }
 
         return category;
@@ -23,6 +23,10 @@ export async function getCategories() {
     try {
 
         const categories = await Category.findAll();
+
+        if(!categories) {
+            throw new Error("Something went wrong");
+        }
 
         return categories;
     } catch (error) {

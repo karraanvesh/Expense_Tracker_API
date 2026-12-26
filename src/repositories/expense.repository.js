@@ -11,7 +11,7 @@ export async function createExpense(expenseDetails) {
         });
 
         if(!expense) {
-            throw new Error("Bad Request");
+            throw new Error("Something went wrong");
         }
 
         return expense;

@@ -48,8 +48,8 @@ export async function updateRoleHandler(req , res) {
             success : true
         });
     } else {
-        res.status(500).json({
-            message : "Something went wrong",
+        res.status(404).json({
+            message : "Not Found Error",
             data : null,
             success : false
         });
@@ -68,8 +68,8 @@ export async function deleteRoleHandler(req , res) {
             success : true
         });
     } else {
-        res.status(500).json({
-            message : "Something went wrong , unable to delete role",
+        res.status(404).json({
+            message : "Not Found Error",
             data : null,
             success : false
         });

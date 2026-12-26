@@ -1,10 +1,11 @@
 import express from 'express';
 import { createCategoryHandler, deleteCategoryHandler, getCategoriesHandler, updateCategoryHandler } from '../../controllers/category.controller.js';
 import { isAuthenticated } from '../../middlewares/authMiddleware.js';
+import { validateCategoryReqBody } from '../../middlewares/validateCategoryRequestBody.js';
 
 const categoryRouter = express.Router();
 
-categoryRouter.post('/' , isAuthenticated , createCategoryHandler);
+categoryRouter.post('/' , validateCategoryReqBody , isAuthenticated , createCategoryHandler);
 
 categoryRouter.get('/' , isAuthenticated , getCategoriesHandler);
 

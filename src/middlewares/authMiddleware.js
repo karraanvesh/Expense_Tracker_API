@@ -2,6 +2,7 @@ import { authConfig } from "../config/server.config.js";
 import jwt from "jsonwebtoken";
 import { getUserByEmail } from "../repositories/user.repository.js";
 import { hasRole } from "../repositories/category.repository.js";
+import { getExpenseById } from "../repositories/expense.repository.js";
 
 export async function isAuthenticated(req , res , next) {
 
@@ -61,6 +62,27 @@ export async function isAuthenticated(req , res , next) {
     }
 
     
+}
+
+export async function isAuthorized(req , res , next) {
+    try {
+        const userId    = req.userId;
+        const expenseId = Number(req.params.id);
+
+        const expense = await getExpenseById(expenseId);
+
+        if(userId == expense.userId) {
+            next();
+        } else {
+            throw new Error("Forbidden error , user is not authorized");
+        }
+    } catch (error) {
+        res.status(403).json({
+            message : "Forbidden error , User is not authorized to perform this operation",
+            data : [],
+            success : false
+        })
+    }
 }
 
 export async function hasAnyRole(req , res , next) {

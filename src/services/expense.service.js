@@ -47,18 +47,10 @@ export async function getExpensesByFilterService(startDate , endDate) {
     }
 }
 
-export async function updateExpenseService(expenseId , userId , expenseFields) {
+export async function updateExpenseService(expenseId , expenseFields) {
     try {
 
         // User must be authenticated & authorized ( user must be the creater of the expense )
-
-        const expense = await getExpenseById(expenseId);
-
-        const result = isAuthorized(userId , expense.userId);
-
-        if(!result) {
-            throw new Error("Forbidden Error");
-        }
 
         const updatedExpense = await updateExpense(expenseId , expenseFields);
 
@@ -68,18 +60,10 @@ export async function updateExpenseService(expenseId , userId , expenseFields) {
     }
 }
 
-export async function deleteExpenseService(userId , expenseId) {
+export async function deleteExpenseService(expenseId) {
     try {
 
         // User must be authenticated & authorized ( user must be the creater of the expense )
-
-        const expense = await getExpenseById(expenseId);
-
-        const result = isAuthorized(userId , expense.userId);
-
-        if(!result) {
-            throw new Error("Forbidden Error");
-        }
 
         const isDeleted = await deleteExpense(expenseId);
 

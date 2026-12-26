@@ -11,8 +11,8 @@ export async function signupHandler(req , res) {
             success : true
         });
     } else {
-        res.status(400).json({
-            message : "Unable to create user",
+        res.status(500).json({
+            message : "Internal server error",
             data : null,
             success : false
         })

@@ -1,17 +1,7 @@
 import { createCategory, deleteCategory, getCategories, hasRole, updateCategory } from "../repositories/category.repository.js";
 
-export async function createCategoryService(categoryDetails , userId) {
+export async function createCategoryService(categoryDetails) {
     try {
-        // User must be authenticated and has Admin role
-
-        const isAdmin = await hasRole(userId , true);
-
-        console.log(isAdmin);
-
-        if(!isAdmin) {
-            throw new Error("Unauthorized error");
-        }
-
         const category = await createCategory(categoryDetails);
 
         return category;
@@ -20,15 +10,8 @@ export async function createCategoryService(categoryDetails , userId) {
     }
 }
 
-export async function getCategoriesService(userId) {
+export async function getCategoriesService() {
     try {
-        // User must be authenticated and has either user or Admin role
-        const hasAnyRole = await hasRole(userId);
-
-        if(!hasAnyRole) {
-            throw new Error("Unauthorized error");
-        }
-
         const categories = await getCategories();
 
         return categories;
@@ -37,16 +20,8 @@ export async function getCategoriesService(userId) {
     }
 }
 
-export async function updateCategoryService(id , categoryDetails , userId) {
+export async function updateCategoryService(id , categoryDetails) {
     try {
-        // User must be authenticated and has Admin role
-
-        const isAdmin = await hasRole(userId , true);
-
-        if(!isAdmin) {
-            throw new Error("Unauthorized error");
-        }
-
         const category = await updateCategory(id , categoryDetails);
 
         return category;
@@ -55,15 +30,8 @@ export async function updateCategoryService(id , categoryDetails , userId) {
     }
 }
 
-export async function deleteCategoryService(id , userId) {
+export async function deleteCategoryService(id) {
     try {
-        // User must be authenticated and has Admin role
-
-        const isAdmin = await hasRole(userId , true);
-
-        if(!isAdmin) {
-            throw new Error("Unauthorized error");
-        }
 
         const result = await deleteCategory(id);
 

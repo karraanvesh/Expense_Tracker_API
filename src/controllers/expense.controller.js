@@ -16,8 +16,8 @@ export async function createExpenseHandler(req , res) {
             success : true
         });
     } else {
-        res.status(400).json({
-            message : "Bad Request",
+        res.status(500).json({
+            message : "Internal server error",
             data : null,
             success : false
         });
@@ -58,20 +58,28 @@ export async function getExpensesByFilterHandler(req , res) {
 
     const expenses = await getExpensesByFilterService(startDate , endDate);
 
-    res.status(200).json({
-        message : "Expenses fecthed successfully",
-        data : expenses,
-        success : true
-    });
+    if(expenses) {
+
+        res.status(200).json({
+            message : "Expenses fecthed successfully",
+            data : expenses,
+            success : true
+        });
+
+    } else {
+
+        res.status(500).json({
+            message : "Internal server error",
+            data : [],
+            success : false
+        });
+    }
 }
 
 export async function updateExpenseHandler(req , res) {
     const expenseId = req.params.id;
-    const userId = req.userId;
 
-    console.log("user id : " , req.userId);
-
-    const expense = await updateExpenseService(expenseId , userId , req.body);
+    const expense = await updateExpenseService(expenseId , req.body);
 
     if(expense) {
         res.status(201).json({
@@ -80,8 +88,8 @@ export async function updateExpenseHandler(req , res) {
             success : true
         });
     } else {
-        res.status(403).json({
-            message : "Forbidden Error",
+        res.status(404).json({
+            message : "Not Found Error",
             data : null,
             success : false
         });
@@ -90,11 +98,8 @@ export async function updateExpenseHandler(req , res) {
 
 export async function deleteExpenseHandler(req , res) {
     const expenseId = req.params.id;
-    const userId = req.userId;
 
-    console.log("user id : " , req.userId);
-
-    const expense = await deleteExpenseService(userId , expenseId);
+    const expense = await deleteExpenseService(expenseId);
 
     if(expense) {
         res.status(204).json({
@@ -103,8 +108,8 @@ export async function deleteExpenseHandler(req , res) {
             success : true
         })
     } else {
-        res.status(403).json({
-            message : "Forbidden error",
+        res.status(404).json({
+            message : "Not Found Error",
             data : null,
             success : false
         });

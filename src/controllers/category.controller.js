@@ -10,8 +10,8 @@ export async function createCategoryHandler(req , res) {
             success : true
         });
     } else {
-        res.status(400).json({
-            message : "Bad Request",
+        res.status(500).json({
+            message : "Internal server error",
             data : null,
             success : false
         });
@@ -23,21 +23,15 @@ export async function getCategoriesHandler(req , res) {
 
     const noOfCategories = categories.length;
 
-    if(noOfCategories > 0) {
+    if(noOfCategories) {
         res.status(200).json({
             message : "Categories fetched successfully",
             data : categories,
             success : true
         });
-    } else if(noOfCategories == 0) {
-        res.status(200).json({
-            message : "No categories found",
-            data : null,
-            success : true
-        });
     } else {
-        res.status(400).json({
-            message : "No categories found",
+        res.status(500).json({
+            message : "Internal server error",
             data : null,
             success : true
         });

@@ -10,7 +10,7 @@ export async function signup(userCredentials) {
         });
 
         if(!user) {
-            throw new Error("Bad Request");
+            throw new Error("Something went wrong");
         }
 
         console.log("User created succesfully");
